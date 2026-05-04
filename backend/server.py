@@ -125,11 +125,23 @@ class RegisterIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
     name: str
+    phone: Optional[str] = None
+    pin: Optional[str] = None
 
 
 class LoginIn(BaseModel):
     email: EmailStr
     password: str
+
+
+class LoginPinIn(BaseModel):
+    identifier: str  # email or phone
+    pin: str = Field(min_length=4, max_length=8)
+
+
+class SetPinIn(BaseModel):
+    pin: str = Field(min_length=4, max_length=8)
+    phone: Optional[str] = None
 
 
 class GoogleSessionIn(BaseModel):
@@ -242,7 +254,9 @@ async def register(body: RegisterIn):
         "user_id": user_id,
         "email": email,
         "name": body.name,
+        "phone": body.phone,
         "password_hash": hash_password(body.password),
+        "pin_hash": hash_password(body.pin) if body.pin else None,
         "role": "user",
         "provider": "local",
         "picture": None,
@@ -272,6 +286,31 @@ async def login(body: LoginIn):
         "created_at": iso(user.get("created_at")),
     }
     return {"access_token": token, "token_type": "bearer", "user": user_out}
+
+
+@api.post("/auth/login-pin", response_model=TokenOut)
+async def login_pin(body: LoginPinIn):
+    ident = body.identifier.strip().lower()
+    user = await db.users.find_one({"$or": [{"email": ident}, {"phone": body.identifier.strip()}, {"phone": ident}]})
+    if not user or not user.get("pin_hash") or not verify_password(body.pin, user["pin_hash"]):
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+    token = create_access_token(user["user_id"], user["email"])
+    user_out = {
+        "user_id": user["user_id"], "email": user["email"], "name": user.get("name"),
+        "phone": user.get("phone"), "role": user.get("role", "user"),
+        "provider": user.get("provider", "local"), "picture": user.get("picture"),
+        "created_at": iso(user.get("created_at")),
+    }
+    return {"access_token": token, "token_type": "bearer", "user": user_out}
+
+
+@api.post("/auth/set-pin")
+async def set_pin(body: SetPinIn, user=Depends(get_current_user)):
+    upd = {"pin_hash": hash_password(body.pin)}
+    if body.phone is not None:
+        upd["phone"] = body.phone
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": upd})
+    return {"ok": True}
 
 
 @api.post("/auth/google/session", response_model=TokenOut)
@@ -744,6 +783,31 @@ async def seed():
 
     admin_doc = await db.users.find_one({"email": admin_email}, {"_id": 0})
     admin_id = admin_doc["user_id"]
+
+    # Additional named user (idempotent)
+    extra_email = "sangalvikas@yahoo.in"
+    extra = await db.users.find_one({"email": extra_email})
+    if not extra:
+        await db.users.insert_one({
+            "user_id": "usr_sangalvikas",
+            "email": extra_email,
+            "name": "Vikas Sangal",
+            "phone": None,
+            "password_hash": hash_password("123456"),
+            "pin_hash": hash_password("123456"),
+            "role": "user",
+            "provider": "local",
+            "picture": None,
+            "created_at": now_utc(),
+        })
+    else:
+        upd = {}
+        if not verify_password("123456", extra.get("password_hash", "")):
+            upd["password_hash"] = hash_password("123456")
+        if not extra.get("pin_hash") or not verify_password("123456", extra.get("pin_hash", "")):
+            upd["pin_hash"] = hash_password("123456")
+        if upd:
+            await db.users.update_one({"user_id": extra["user_id"]}, {"$set": upd})
 
     # Categories & products
     if await db.categories.count_documents({}) == 0:

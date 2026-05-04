@@ -19,7 +19,8 @@ export interface DashboardSummary {
 
 // ---- Auth ----
 export const authApi = {
-  login: (email: string, password: string) => apiPost<{ access_token: string; user: User }>('/auth/login', { email, password }),
+  loginEmail: (email: string, password: string) => apiPost<{ access_token: string; user: User }>('/auth/login', { email, password }),
+  loginPin: (identifier: string, pin: string) => apiPost<{ access_token: string; user: User }>('/auth/login-pin', { identifier, pin }),
   register: (email: string, password: string, name: string) => apiPost<{ access_token: string; user: User }>('/auth/register', { email, password, name }),
   googleSession: (session_id: string) => apiPost<{ access_token: string; user: User }>('/auth/google/session', { session_id }),
   me: () => apiGet<User>('/auth/me'),

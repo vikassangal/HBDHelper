@@ -8,6 +8,7 @@ interface AuthState {
   status: 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
   hydrate: () => Promise<void>;
   loginEmail: (email: string, password: string) => Promise<void>;
+  loginPin: (identifier: string, pin: string) => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
   loginWithGoogleSession: (session_id: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -31,7 +32,13 @@ export const useAuth = create<AuthState>((set, get) => ({
   },
 
   loginEmail: async (email, password) => {
-    const res = await authApi.login(email, password);
+    const res = await authApi.loginEmail(email, password);
+    await tokenStore.set(res.access_token);
+    set({ user: res.user, status: 'authenticated' });
+  },
+
+  loginPin: async (identifier, pin) => {
+    const res = await authApi.loginPin(identifier, pin);
     await tokenStore.set(res.access_token);
     set({ user: res.user, status: 'authenticated' });
   },

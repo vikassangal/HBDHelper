@@ -1,0 +1,342 @@
+{
+  "project_type": "mobile_app",
+  "tech_stack": [
+    "React Native",
+    "Expo (SDK 54)",
+    "TypeScript/JavaScript",
+    "react-native-reanimated",
+    "@expo/vector-icons"
+  ],
+  "theme": {
+    "name": "Swiss & High-Contrast",
+    "mode": "light",
+    "description": "Clean, modern, minimal mobile UI for business users. Uses high contrast, crisp typography, and functional colors to prioritize legibility, speed, and objective data representation.",
+    "colors": {
+      "background": {
+        "primary": "#FFFFFF",
+        "secondary": "#F8FAFC",
+        "tertiary": "#F1F5F9"
+      },
+      "surface": {
+        "primary": "#FFFFFF",
+        "secondary": "#F8FAFC",
+        "elevated": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#0F172A",
+        "secondary": "#64748B",
+        "tertiary": "#94A3B8",
+        "inverse": "#FFFFFF",
+        "brand": "#0055FF"
+      },
+      "brand": {
+        "primary": "#0055FF",
+        "primary_light": "#DBEAFE",
+        "primary_dark": "#1D4ED8",
+        "accent": "#0F172A"
+      },
+      "semantic": {
+        "success": "#10B981",
+        "success_bg": "#D1FAE5",
+        "warning": "#F59E0B",
+        "warning_bg": "#FEF3C7",
+        "error": "#EF4444",
+        "error_bg": "#FEE2E2",
+        "info": "#3B82F6",
+        "info_bg": "#DBEAFE"
+      },
+      "border": {
+        "default": "#E2E8F0",
+        "subtle": "#F1F5F9",
+        "strong": "#CBD5E1"
+      }
+    }
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Outfit",
+      "body": "Manrope",
+      "mono": "Space Mono"
+    },
+    "scale": {
+      "h1": {
+        "fontSize": 32,
+        "lineHeight": 40,
+        "letterSpacing": -0.5,
+        "fontWeight": "700"
+      },
+      "h2": {
+        "fontSize": 24,
+        "lineHeight": 32,
+        "letterSpacing": -0.3,
+        "fontWeight": "700"
+      },
+      "h3": {
+        "fontSize": 20,
+        "lineHeight": 28,
+        "letterSpacing": -0.2,
+        "fontWeight": "600"
+      },
+      "h4": {
+        "fontSize": 18,
+        "lineHeight": 26,
+        "letterSpacing": -0.1,
+        "fontWeight": "600"
+      },
+      "bodyLarge": {
+        "fontSize": 16,
+        "lineHeight": 24,
+        "letterSpacing": 0,
+        "fontWeight": "400"
+      },
+      "body": {
+        "fontSize": 14,
+        "lineHeight": 22,
+        "letterSpacing": 0.1,
+        "fontWeight": "400"
+      },
+      "bodySmall": {
+        "fontSize": 12,
+        "lineHeight": 18,
+        "letterSpacing": 0.2,
+        "fontWeight": "500"
+      },
+      "overline": {
+        "fontSize": 11,
+        "lineHeight": 16,
+        "letterSpacing": 1.5,
+        "fontWeight": "700",
+        "textTransform": "uppercase"
+      }
+    }
+  },
+  "spacing": {
+    "base": 4,
+    "scale": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "2xl": 32,
+      "3xl": 48
+    },
+    "layout": {
+      "screen_padding": 20,
+      "bottom_sheet_padding": 24,
+      "list_item_gap": 12
+    }
+  },
+  "radii": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14,
+    "xl": 20,
+    "pill": 9999
+  },
+  "shadows": {
+    "sm": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 2 },
+      "shadowOpacity": 0.04,
+      "shadowRadius": 4,
+      "elevation": 2
+    },
+    "md": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.08,
+      "shadowRadius": 8,
+      "elevation": 4
+    },
+    "lg": {
+      "shadowColor": "#0F172A",
+      "shadowOffset": { "width": 0, "height": 8 },
+      "shadowOpacity": 0.12,
+      "shadowRadius": 16,
+      "elevation": 8
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "backgroundColor": "#0055FF",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "primary_text": {
+        "color": "#FFFFFF",
+        "fontSize": 16,
+        "fontWeight": "600",
+        "letterSpacing": 0.2
+      },
+      "secondary": {
+        "backgroundColor": "#F8FAFC",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center",
+        "borderWidth": 1,
+        "borderColor": "#E2E8F0"
+      },
+      "secondary_text": {
+        "color": "#0F172A",
+        "fontSize": 16,
+        "fontWeight": "600"
+      }
+    },
+    "input": {
+      "container": {
+        "marginBottom": 16
+      },
+      "label": {
+        "fontSize": 12,
+        "fontWeight": "600",
+        "color": "#64748B",
+        "marginBottom": 8,
+        "textTransform": "uppercase",
+        "letterSpacing": 0.5
+      },
+      "field": {
+        "backgroundColor": "#F8FAFC",
+        "borderWidth": 1,
+        "borderColor": "#E2E8F0",
+        "borderRadius": 10,
+        "paddingHorizontal": 16,
+        "paddingVertical": 14,
+        "fontSize": 16,
+        "color": "#0F172A"
+      },
+      "field_focused": {
+        "borderColor": "#0055FF",
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "card": {
+      "container": {
+        "backgroundColor": "#FFFFFF",
+        "borderRadius": 16,
+        "padding": 20,
+        "borderWidth": 1,
+        "borderColor": "#E2E8F0",
+        "marginBottom": 16
+      },
+      "metric_value": {
+        "fontSize": 28,
+        "fontWeight": "700",
+        "color": "#0F172A",
+        "letterSpacing": -0.5
+      }
+    },
+    "bottom_sheet": {
+      "container": {
+        "backgroundColor": "#FFFFFF",
+        "borderTopLeftRadius": 24,
+        "borderTopRightRadius": 24,
+        "padding": 24
+      },
+      "handle": {
+        "width": 40,
+        "height": 4,
+        "backgroundColor": "#CBD5E1",
+        "borderRadius": 2,
+        "alignSelf": "center",
+        "marginBottom": 24
+      }
+    },
+    "header": {
+      "container": {
+        "backgroundColor": "#FFFFFF",
+        "paddingTop": "safe-area",
+        "paddingBottom": 16,
+        "paddingHorizontal": 20,
+        "borderBottomWidth": 1,
+        "borderBottomColor": "#F1F5F9"
+      },
+      "title": {
+        "fontSize": 24,
+        "fontWeight": "700",
+        "color": "#0F172A"
+      }
+    },
+    "toast": {
+      "container": {
+        "borderRadius": 100,
+        "paddingVertical": 12,
+        "paddingHorizontal": 20,
+        "flexDirection": "row",
+        "alignItems": "center",
+        "shadowColor": "#0F172A",
+        "shadowOffset": { "width": 0, "height": 8 },
+        "shadowOpacity": 0.12,
+        "shadowRadius": 16,
+        "elevation": 8
+      }
+    }
+  },
+  "icons": {
+    "library": "@expo/vector-icons",
+    "family": "Feather",
+    "sizes": {
+      "sm": 16,
+      "md": 20,
+      "lg": 24,
+      "xl": 32
+    }
+  },
+  "motion": {
+    "guidelines": [
+      "Use react-native-reanimated for complex layout animations and bottom sheets.",
+      "Use LayoutAnimation for simple list insertions/deletions.",
+      "Button presses MUST have scaling feedback (e.g., scale down to 0.97 on press-in using Reanimated or basic Animated API).",
+      "Skeleton loaders should have a subtle pulsing opacity animation (0.3 to 0.7)."
+    ],
+    "durations": {
+      "fast": 150,
+      "base": 250,
+      "slow": 400
+    }
+  },
+  "media": {
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc3ODgwNzE2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional male avatar with grey sweater",
+        "category": "Customer/Member Profile Avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1689600944138-da3b150d9cb8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc3ODgwNzE2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional female avatar standing in front of sculpture",
+        "category": "Customer/Member Profile Avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1576558656222-ba66febe3dec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBvcnRyYWl0JTIwaGVhZHNob3R8ZW58MHx8fHwxNzc3ODgwNzE2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional male avatar with grey jacket",
+        "category": "Customer/Member Profile Avatar"
+      }
+    ],
+    "backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1770009971150-f50bc7d373a4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwZ2VvbWV0cmljJTIwYWJzdHJhY3QlMjBiYWNrZ3JvdW5kJTIwd2hpdGV8ZW58MHx8fHwxNzc3ODgwNzEyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Minimalist architectural shapes",
+        "category": "Login Screen / Splash Screen Background (Use with heavy opacity overlay or at the top of the screen)"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "This is a strictly native mobile app built with React Native and Expo. Do NOT use HTML tags (like div, span, p) or Tailwind CSS classes. Use View, Text, StyleSheet, FlatList, etc.",
+    "Navigation: Implement `@react-navigation/native` with a BottomTabNavigator for main areas (Dashboard, Customers, Orders, Calendar) and a StackNavigator wrapping it for detailed screens (CustomerDetail, OrderDetail, PlaceOrder).",
+    "Global Forms: Use a consistent input style. Avoid inline styling; use the `StyleSheet.create` objects defined in the component guidelines.",
+    "Icons: Use `@expo/vector-icons/Feather`. Do not install external SVG packs unless necessary.",
+    "Testing: Add `testID` attribute (React Native equivalent to data-testid) to all interactive elements (e.g., `testID=\"login-submit-button\"`).",
+    "Lists & Performance: Always use `FlatList` with `keyExtractor` for data (Customer List, Order List). Avoid `ScrollView` wrapping `map()` for large data sets.",
+    "Bottom Sheets: For Quick Order and adding members, use `@gorhom/bottom-sheet` (if available/installed) or a custom Reanimated modal implementation that slides up from the bottom.",
+    "Data Fetching: Display a clean skeleton loader while fetching KPIs and lists, instead of generic spinning circles.",
+    "Color Contrast: Ensure all text meets APCA/WCAG standards. Do not put light grey text on white backgrounds.",
+    "Google Login: Provide a distinct 'Continue with Google' button with a subtle border and the Google logo (or brand-colored icon)."
+  ]
+}
